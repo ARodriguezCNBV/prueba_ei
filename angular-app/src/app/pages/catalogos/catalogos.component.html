@@ -1,0 +1,79 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <h1>📋 Consulta de Catálogos</h1>
+  <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+</nav>
+
+<!-- Contenido principal -->
+<div class="catalogos-page">
+  <div class="catalogos-card">
+
+    <h2 class="section-title">Búsqueda de catálogos</h2>
+    <p class="section-desc">
+      Escribe en los campos para buscar. Las sugerencias se actualizan automáticamente
+      consultando la API.
+    </p>
+
+    <!-- Campo: Estado de Cambio -->
+    <div class="form-group">
+      <label for="estadoCambio">Estado de Cambio</label>
+      <div class="autocomplete-wrapper">
+        <input
+          id="estadoCambio"
+          type="text"
+          [(ngModel)]="estadoInput"
+          (input)="onEstadoInput()"
+          (blur)="ocultarSugerenciasEstado()"
+          placeholder="Ej: Abierto, Aprobado..."
+          autocomplete="off"
+        />
+        @if (mostrarSugerenciasEstado) {
+          <ul class="suggestions-list">
+            @for (item of estadoSugerencias; track item) {
+              <li (mousedown)="seleccionarEstado(item)">{{ item }}</li>
+            }
+          </ul>
+        }
+      </div>
+      @if (estadoSeleccionado) {
+        <p class="selected-badge">✔ Seleccionado: <strong>{{ estadoSeleccionado }}</strong></p>
+      }
+    </div>
+
+    <!-- Campo: Periodo -->
+    <div class="form-group">
+      <label for="periodo">Periodo</label>
+      <div class="autocomplete-wrapper">
+        <input
+          id="periodo"
+          type="text"
+          [(ngModel)]="periodoInput"
+          (input)="onPeriodoInput()"
+          (blur)="ocultarSugerenciasPeriodo()"
+          placeholder="Ej: Enero 2024, Marzo..."
+          autocomplete="off"
+        />
+        @if (mostrarSugerenciasPeriodo) {
+          <ul class="suggestions-list">
+            @for (item of periodoSugerencias; track item) {
+              <li (mousedown)="seleccionarPeriodo(item)">{{ item }}</li>
+            }
+          </ul>
+        }
+      </div>
+      @if (periodoSeleccionado) {
+        <p class="selected-badge">✔ Seleccionado: <strong>{{ periodoSeleccionado }}</strong></p>
+      }
+    </div>
+
+    <!-- Resumen de selección -->
+    @if (estadoSeleccionado || periodoSeleccionado) {
+      <div class="resumen">
+        <h3>Selección actual</h3>
+        <p>Estado de Cambio: <strong>{{ estadoSeleccionado || '-' }}</strong></p>
+        <p>Periodo: <strong>{{ periodoSeleccionado || '—' }}</strong></p>
+      </div>
+    }
+
+  </div>
+</div>

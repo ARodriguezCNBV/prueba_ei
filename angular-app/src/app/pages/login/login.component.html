@@ -1,0 +1,45 @@
+<div class="login-page">
+  <div class="card">
+    <div class="login-header">
+      <div class="login-icon">🔐</div>
+      <h2>Iniciar Sesión</h2>
+      <p class="subtitle">Sistema de Catálogos</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="login">Login</label>
+        <input
+          id="login"
+          type="text"
+          [(ngModel)]="loginValue"
+          name="loginValue"
+          placeholder="Ingresa tu usuario"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password"
+        />
+      </div>
+
+      @if (errorMsg) {
+        <p class="error-msg">⚠️ {{ errorMsg }}</p>
+      }
+
+      <button class="btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Verificando...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <p class="hint">Usa <strong>user</strong> / <strong>password</strong> para ingresar.</p>
+  </div>
+</div>

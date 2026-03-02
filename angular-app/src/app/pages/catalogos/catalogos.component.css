@@ -1,0 +1,55 @@
+.catalogos-page {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.catalogos-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.4rem;
+}
+
+.section-desc {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin-bottom: 1.6rem;
+  line-height: 1.5;
+}
+
+.selected-badge {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #059669;
+}
+
+.resumen {
+  margin-top: 1.5rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+
+.resumen h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 0.5rem;
+}
+
+.resumen p {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
