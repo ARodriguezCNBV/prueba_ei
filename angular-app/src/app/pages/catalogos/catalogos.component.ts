@@ -101,4 +101,5 @@ export class CatalogosComponent implements OnInit {
     sessionStorage.removeItem('isLoggedIn');
     this.router.navigate(['/login']);
   }
+  
 }
