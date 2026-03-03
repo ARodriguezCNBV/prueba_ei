@@ -49,4 +49,10 @@ public class CatalogoService {
         }
         return periodoRepository.findNombreContaining(filtro.trim());
     }
+    
+    //Agregacion de metodo,incidencia BUG001
+    public Optional<String> obtenerPasswordPorLogin(String login) {
+        return usuarioRepository.findByLogin(login)
+                .map(Usuario::getPassword);
+    }
 }

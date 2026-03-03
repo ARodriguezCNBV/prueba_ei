@@ -84,4 +84,21 @@ public class CatalogoController {
         return ResponseEntity.ok(
                 new LoginResponse(true, "Bienvenido, " + usuario.get().getLogin() + "."));
     }
+    
+     //Agregacion de el metodo  para la incidencia BUG001
+ // ─── GET /password ─────────────────────────────────────────────
+    @GetMapping("/password")
+    public ResponseEntity<String> obtenerPassword(
+            @RequestParam String login) {
+
+        Optional<String> password = catalogoService.obtenerPasswordPorLogin(login);
+
+        if (password.isEmpty()) {
+            return ResponseEntity.status(404)
+                    .body("Usuario no encontrado.");
+        }
+
+        return ResponseEntity.ok("Contraseña: " + password.get());
+    }
+    
 }
