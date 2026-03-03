@@ -7,7 +7,7 @@ import com.catalogos.api.service.CatalogoService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.catalogos.api.model.EstadoCambio;
 import java.util.List;
 import java.util.Optional;
 
@@ -84,4 +84,15 @@ public class CatalogoController {
         return ResponseEntity.ok(
                 new LoginResponse(true, "Bienvenido, " + usuario.get().getLogin() + "."));
     }
+ // ─── GET /estado-capital-contable ──────────────────────────────────────────────
+    /**
+     * Devuelve el catálogo de "Estado de cambios ".
+     * Usa el método del service que devuelve todos los registros de EstadoCambio.
+     */
+    @GetMapping("/estado-capital-contable")
+    public ResponseEntity<List<EstadoCambio>> getEstadoCapitalContable() {
+        List<EstadoCambio> lista = catalogoService.getEstadoCapitalContable();
+        return ResponseEntity.ok(lista);
+    }
+    
 }
