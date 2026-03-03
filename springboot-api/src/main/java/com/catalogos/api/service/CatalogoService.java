@@ -49,4 +49,8 @@ public class CatalogoService {
         }
         return periodoRepository.findNombreContaining(filtro.trim());
     }
+    // Por ahora devuelve todos los estados de cambio, luego se puede filtrar si hay un campo específico.
+    public List<EstadoCambio> getEstadoCapitalContable() {
+        return estadoCambioRepository.findAll(); 
+    }
 }
