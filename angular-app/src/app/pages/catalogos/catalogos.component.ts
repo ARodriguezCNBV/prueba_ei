@@ -36,6 +36,7 @@ export class CatalogosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
     // Autocompletado de Estado de Cambio con debounce
     this.estadoSearch$
       .pipe(
