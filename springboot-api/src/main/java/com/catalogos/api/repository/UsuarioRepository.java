@@ -15,4 +15,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
      * Equivalente SQL: SELECT * FROM usuario WHERE login = ? AND password = ?
      */
     Optional<Usuario> findByLoginAndPassword(String login, String password);
+  // se agrega para valida las credenciales,incidencia BUG001
+    Optional<Usuario> findByLogin(String login);
 }
