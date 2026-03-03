@@ -1,7 +1,9 @@
 <!-- Navbar -->
 <nav class="navbar">
   <h1>📋 Consulta de Catálogos</h1>
-  <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+ <button class="btn-logout" (click)="logout()" title="Cerrar sesión">
+  <i class="bi bi-box-arrow-right"></i>
+</button>
 </nav>
 
 <!-- Contenido principal -->
@@ -15,7 +17,7 @@
     </p>
 
     <!-- Campo: Estado de Cambio -->
-    <div class="form-group">
+    <div class="aqui esta mi aqui aquiorm-group">
       <label for="estadoCambio">Estado de Cambio</label>
       <div class="autocomplete-wrapper">
         <input
@@ -23,14 +25,15 @@
           type="text"
           [(ngModel)]="estadoInput"
           (input)="onEstadoInput()"
+            (focus)="mostrarSugerenciasEstado = estadoSugerencias.length > 0"
           (blur)="ocultarSugerenciasEstado()"
           placeholder="Ej: Abierto, Aprobado..."
           autocomplete="off"
         />
         @if (mostrarSugerenciasEstado) {
-          <ul class="suggestions-list">
+          <ul class="suggestions-list"  *ngIf="mostrarSugerenciasEstado">
             @for (item of estadoSugerencias; track item) {
-              <li (mousedown)="seleccionarEstado(item)">{{ item }}</li>
+            <li (mousedown)="seleccionarEstado(item)" *ngFor="let item of estadoSugerencias">
             }
           </ul>
         }
@@ -49,14 +52,15 @@
           type="text"
           [(ngModel)]="periodoInput"
           (input)="onPeriodoInput()"
+           (focus)="mostrarSugerenciasPeriodo = periodoSugerencias.length > 0"
           (blur)="ocultarSugerenciasPeriodo()"
           placeholder="Ej: Enero 2024, Marzo..."
           autocomplete="off"
         />
         @if (mostrarSugerenciasPeriodo) {
-          <ul class="suggestions-list">
+          <ul class="suggestions-list"  *ngIf="mostrarSugerenciasPeriodo">
             @for (item of periodoSugerencias; track item) {
-              <li (mousedown)="seleccionarPeriodo(item)">{{ item }}</li>
+              <li (mousedown)="seleccionarPeriodo(item)" *ngFor="let item of periodoSugerencias">{{ item }}</li>
             }
           </ul>
         }

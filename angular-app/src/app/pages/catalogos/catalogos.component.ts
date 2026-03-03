@@ -36,6 +36,7 @@ export class CatalogosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
     // Autocompletado de Estado de Cambio con debounce
     this.estadoSearch$
       .pipe(
@@ -101,4 +102,5 @@ export class CatalogosComponent implements OnInit {
     sessionStorage.removeItem('isLoggedIn');
     this.router.navigate(['/login']);
   }
+  
 }
